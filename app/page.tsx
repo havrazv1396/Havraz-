@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { LiveAvatarSession } from "@heygen/liveavatar-web-sdk";
 
 const members = [
-  { name: "مریم کریمی", role: "مدیر مالی", initial: "م" },
-  { name: "فرهاد نادری", role: "نایب‌رئیس", initial: "ف" },
-  { name: "کامران احمدی", role: "مدیر برنامه‌ریزی", initial: "ک" }
+  { name: "مریم کریمی", role: "مدیر مالی", initial: "م", avatar: "Katya" },
+  { name: "Katya", role: "نایب‌رئیس", initial: "K", avatar: "Katya" },
+  { name: "کامران احمدی", role: "مدیر برنامه‌ریزی", initial: "ک", avatar: "آواتار مرد" }
 ];
 
 export default function Home() {
