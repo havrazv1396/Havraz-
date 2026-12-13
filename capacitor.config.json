@@ -1,0 +1,9 @@
+{
+  "appId": "com.havraz.hooraz",
+  "appName": "هوراز",
+  "webDir": "public",
+  "server": {
+    "url": "https://havrazmmmm.hereshmm.workers.dev/earn",
+    "cleartext": false
+  }
+}
