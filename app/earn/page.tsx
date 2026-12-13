@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import InstallApp from "./install-app";
 
 const providers = [
   { name: "Pawns.app", note: "روش برداشت و دسترسی از ایران باید داخل حساب تأیید شود.", state: "نیازمند بررسی" },
@@ -17,6 +18,7 @@ export default function EarnDashboard() {
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <a href="/" style={{ color: "#d8bb83", textDecoration: "none" }}>← بازگشت به اتاق هیئت‌مدیره</a>
         <header style={{ margin: "28px 0" }}>
+          <InstallApp />
           <div style={{ color: "#d8bb83", fontSize: 12, letterSpacing: 2 }}>HAVRAZ • EARN</div>
           <h1 style={{ fontSize: 28, margin: "8px 0" }}>مرکز مدیریت درآمد آنلاین</h1>
           <p style={{ color: "#9eacc1", lineHeight: 2 }}>نسخه آزمایشی؛ فعلاً هیچ درآمد یا پرداختی ثبت نشده است. اتصال واقعی سرویس‌ها پس از تأیید شرایط هر سرویس انجام می‌شود.</p>
