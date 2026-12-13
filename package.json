@@ -12,7 +12,7 @@
   "dependencies": {
     "@heygen/liveavatar-web-sdk": "^0.0.23",
     "@opennextjs/cloudflare": "latest",
-    "next": "15.5.7",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
