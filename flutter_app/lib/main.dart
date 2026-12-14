@@ -107,22 +107,66 @@ class _HomePageState extends State<HomePage> {
     } catch (e) { if (mounted) setState(() { error = 'دریافت فرصت‌ها ناموفق بود: $e'; busy = false; }); }
   }
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('فرصت‌های هوراز'), actions: [
-      IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
-      IconButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfilePage())), icon: const Icon(Icons.person_outline)),
-    ]),
-    body: busy ? const Center(child: CircularProgressIndicator()) : error != null
-      ? Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Text(error!), ElevatedButton(onPressed: load, child: const Text('تلاش مجدد'))]))
-      : RefreshIndicator(onRefresh: load, child: rows.isEmpty
-        ? ListView(children: const [SizedBox(height: 180), Center(child: Text('فعلاً فرصتی ثبت نشده است.'))])
-        : ListView.builder(physics: const AlwaysScrollableScrollPhysics(), itemCount: rows.length, itemBuilder: (_, i) {
-          final op = rows[i]; return Card(margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6), child: ListTile(
-            leading: const CircleAvatar(child: Icon(Icons.work_outline)), title: Text(op.title),
-            subtitle: Text(op.category ?? 'بدون دسته‌بندی'), trailing: const Icon(Icons.chevron_left),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetailPage(op: op))));
-        })),
-  );
+  Widget build(BuildContext context) {
+    Widget content;
+    if (busy) {
+      content = const Center(child: CircularProgressIndicator());
+    } else if (error != null) {
+      content = Center(child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(error!),
+          const SizedBox(height: 12),
+          ElevatedButton(onPressed: load, child: const Text('تلاش مجدد')),
+        ]),
+      ));
+    } else if (rows.isEmpty) {
+      content = RefreshIndicator(
+        onRefresh: load,
+        child: ListView(physics: const AlwaysScrollableScrollPhysics(), children: const [
+          SizedBox(height: 180),
+          Center(child: Text('فعلاً فرصتی ثبت نشده است.')),
+        ]),
+      );
+    } else {
+      content = RefreshIndicator(
+        onRefresh: load,
+        child: ListView.builder(
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: rows.length,
+          itemBuilder: (context, index) {
+            final op = rows[index];
+            return Card(
+              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: ListTile(
+                leading: const CircleAvatar(child: Icon(Icons.work_outline)),
+                title: Text(op.title),
+                subtitle: Text(op.category ?? 'بدون دسته‌بندی'),
+                trailing: const Icon(Icons.chevron_left),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => DetailPage(op: op)),
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('فرصت‌های هوراز'),
+        actions: [
+          IconButton(onPressed: load, icon: const Icon(Icons.refresh)),
+          IconButton(
+            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfilePage())),
+            icon: const Icon(Icons.person_outline),
+          ),
+        ],
+      ),
+      body: content,
+    );
+  }
 }
 class DetailPage extends StatefulWidget {
   final Opportunity op;
