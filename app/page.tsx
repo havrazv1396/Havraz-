@@ -47,6 +47,7 @@ export default function Home() {
 
   return <main className="wrap">
     <header><span className="logo">هـ</span><div><span className="tag">HAVRAZ • BOARDROOM</span><h1>اتاق هیئت‌مدیره مجازی</h1><p>جلسه رسمی و تصویری</p></div></header>
+    <a href="/earnings" style={{display:"inline-block",marginBottom:16,padding:"11px 18px",borderRadius:10,background:"#c9a96d",color:"#101827",fontWeight:"bold",textDecoration:"none"}}>ورود به مرکز درآمدزایی هوراز</a>
     <section className="panel">
       <div className="status">{status}</div>
       <div className="stage">
