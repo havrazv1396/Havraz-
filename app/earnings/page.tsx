@@ -1,5 +1,7 @@
 "use client";
 
+import "./earnings.css";
+
 import { useEffect, useState } from "react";
 
 type Task = { id: string; title: string; platform: string; url: string; status: "saved" | "doing" | "done" };
