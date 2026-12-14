@@ -12,6 +12,7 @@ on:
       - ".github/workflows/android-apk.yml"
   push:
     branches:
+      - main
       - "feature/**"
     paths:
       - "capacitor.config.json"
